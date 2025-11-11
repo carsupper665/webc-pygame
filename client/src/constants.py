@@ -1,0 +1,2 @@
+SCREEN_W, SCREEN_H = 960, 540
+TITLE = "Windows PY — Menu"
