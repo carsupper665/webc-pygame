@@ -19,6 +19,7 @@ class PlayerCircle:
     ay: float = 0.0
     max_speed: float = 500.0
     entity_type = "player"
+    hp: int = 3
     outline: set | Color = arcade.color.AERO_BLUE
     width: float = 2
 
@@ -30,11 +31,11 @@ class PlayerCircle:
         self.ay = ty * accel
 
     def step(self, dt: float):
-        # 半隱式 Euler：速度先積分再位移。多數遊戲物理選它。:contentReference[oaicite:1]{index=1}
+        # 半隱式 Euler：速度先積分再位移。多數遊戲物理選它。
         self.vx += self.ax * dt
         self.vy += self.ay * dt
 
-        # 幀率無關阻尼：v *= exp(-k*dt) 讓未施力時自然停下。:contentReference[oaicite:2]{index=2}
+        # 幀率無關阻尼：v *= exp(-k*dt) 讓未施力時自然停下。
         if self.damping > 0.0:
             f = math.exp(-self.damping * dt)
             self.vx *= f; self.vy *= f
@@ -58,10 +59,6 @@ class PlayerCircle:
 
 def _len(x, y): return math.hypot(x, y)
 
-def _normalize(x, y):
-    l = _len(x, y)
-    return (x / l, y / l) if l > 1e-8 else (0.0, 0.0)
-
 def _separate(a: PlayerCircle, b: PlayerCircle):
     # 位置推離，防止重疊
     dx, dy = b.x - a.x, b.y - a.y
@@ -75,7 +72,7 @@ def _separate(a: PlayerCircle, b: PlayerCircle):
     b.x += nx * overlap * 0.5; b.y += ny * overlap * 0.5
     return nx, ny
 
-def player_push(a: PlayerCircle, b: PlayerCircle):
+def player_entity_push(a: PlayerCircle, b: PlayerCircle):
     # 只推離，不調速（同隊擠開手感穩）
     _separate(a, b)
 
@@ -91,3 +88,18 @@ def player_entity_bounce(a: PlayerCircle, b: PlayerCircle, e: float = 0.6):
     a.vy = va_t_y + vb_n*ny*e
     b.vx = vb_t_x + va_n*nx*e
     b.vy = vb_t_y + va_n*ny*e
+
+
+@dataclass
+class ProjectileCircle:
+    r: float
+    x: float
+    y: float
+    color: Color = arcade.color.WHITE
+    width: float = 0
+
+    def draw(self) -> None:
+        if self.width <= 0:
+            arcade.draw_circle_filled(self.x, self.y, self.r, self.color)
+        else:
+            arcade.draw_circle_outline(self.x, self.y, self.r, self.color, self.width)
