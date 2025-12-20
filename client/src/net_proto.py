@@ -1,10 +1,3 @@
-"""Networking protocol stubs (client-side) for input and snapshot.
-
-These helpers are placeholders to support the OpenSpec change
-"define-server-client-game-roles". They currently do not perform
-real network I/O; they only prepare structures and provide
-reconcile hooks for future Socket.IO integration.
-"""
 
 from __future__ import annotations
 

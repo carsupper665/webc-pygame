@@ -1,4 +1,3 @@
-"""Launcher that starts both local server thread and Arcade client."""
 
 from __future__ import annotations
 
