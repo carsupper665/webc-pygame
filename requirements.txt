@@ -1,3 +1,4 @@
 arcade
 python-socketio
 fastapi
+uvicorn
